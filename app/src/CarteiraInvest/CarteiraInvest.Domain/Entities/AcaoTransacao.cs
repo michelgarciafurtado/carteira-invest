@@ -12,6 +12,7 @@ public class AcaoTransacao: BaseEntity
     public Acao? Acao { get; private set; }
     public Guid InvestidorId { get; private set; }
     public Investidor? Investidor { get; private set; }
+    public Guid AcaoCarteiraId { get; private set; }
     public TipoOperacaoEnum TipoOperacao { get; private set; }
     public DateTime DataOperacao { get; private set; }
     public Money PrecoUnitario { get; private set; }
@@ -20,6 +21,7 @@ public class AcaoTransacao: BaseEntity
     public AcaoTransacao (
                 string symbol,
                 Guid investidorId,
+                Guid acaoCarteiraId,
                 TipoOperacaoEnum tipoOperacao,
                 DateTime dataOperacao,
                 decimal precoUnitario,
@@ -29,6 +31,8 @@ public class AcaoTransacao: BaseEntity
             throw new ArgumentException("O símbolo da ação não pode ser nulo ou vazio.", nameof(symbol));
         if (investidorId == Guid.Empty)
             throw new ArgumentException("O ID do investidor não pode ser vazio.", nameof(investidorId));
+        if (acaoCarteiraId == Guid.Empty)
+            throw new ArgumentException("O ID da ação na carteira não pode ser vazio.", nameof(acaoCarteiraId));
         if (quantidade <= 0)
             throw new ArgumentException("A quantidade da transação deve ser um valor positivo.", nameof(quantidade));
         if (precoUnitario <= 0)
@@ -36,6 +40,7 @@ public class AcaoTransacao: BaseEntity
 
         Symbol = symbol.Trim().ToUpperInvariant();
         InvestidorId = investidorId;
+        AcaoCarteiraId = acaoCarteiraId;
         TipoOperacao = tipoOperacao;
         DataOperacao = dataOperacao;
         PrecoUnitario = Money.Criar(precoUnitario);

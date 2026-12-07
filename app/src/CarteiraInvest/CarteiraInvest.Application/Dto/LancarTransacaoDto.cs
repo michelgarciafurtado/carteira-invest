@@ -8,8 +8,6 @@ namespace CarteiraInvest.Application.Dto;
 
 public sealed record LancarTransacaoDto
 (
-    [Required(ErrorMessage ="Id do Investidor nao identificado")]
-    Guid InvestidorId,
     [Required(ErrorMessage = "Id da Corretora inexistente")]
     Guid CorrretoraId,
     [Required(ErrorMessage = "Código da ação não encontrado")]

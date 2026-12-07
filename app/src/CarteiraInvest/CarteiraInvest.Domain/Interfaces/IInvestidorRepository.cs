@@ -8,4 +8,5 @@ namespace CarteiraInvest.Domain.Interfaces;
 public interface IInvestidorRepository
 {
     Task<Investidor> CriarInvestidorAsync(Investidor investidor);
+    Task<Investidor> ObterInvestidorPorUsuarioId(string usuarioId);
 }

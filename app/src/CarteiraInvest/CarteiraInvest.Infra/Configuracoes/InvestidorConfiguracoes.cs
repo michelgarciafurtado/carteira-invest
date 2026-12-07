@@ -18,6 +18,9 @@ public class InvestidorConfiguracoes : IEntityTypeConfiguration<Investidor>
         builder.Property(i => i.IdentityUserId)
             .IsRequired();
 
+        builder.HasIndex(i => i.IdentityUserId)
+            .IsUnique();
+
         builder.Property(i => i.Nome)
             .HasMaxLength(100)
             .IsRequired();

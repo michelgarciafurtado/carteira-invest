@@ -4,14 +4,16 @@ using CarteiraInvest.Application.Interfaces.Interfaces;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Infrastructure;
+using System.Security.Claims;
 
 namespace CarteiraInvest.Api.Controllers;
 
 [Route("carteirainvest/api/[controller]")]
 [ApiController]
-public class InvestidorController(IInvestidorUseCase criarInvestidorUseCase) : ControllerBase
+public class InvestidorController(IInvestidorUseCase criarInvestidorUseCase, ICarteiraUseCase carteiraUseCase) : ControllerBase
 {
     private readonly IInvestidorUseCase _criarInvestidorUseCase = criarInvestidorUseCase;
+    private readonly ICarteiraUseCase _carteiraUseCase = carteiraUseCase;
 
     [HttpGet]
     public IActionResult Get()
@@ -45,10 +47,16 @@ public class InvestidorController(IInvestidorUseCase criarInvestidorUseCase) : C
         }
     }
 
-    [HttpPost("lancar-transacao")]
-    public async Task<IActionResult> LancarTransacaoAsync([FromBody] LancarTransacaoDto dto)
+    [HttpPost("me/carteira/transacoes")]
+    public async Task<IActionResult> LancarTransacaoAsync([FromBody] LancarTransacaoDto dto, CancellationToken cancellationToken)
     {
-        var resultado = await _carteiraUseCase.LancarTransacao();
+
+        var UsuarioId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        
+        if (string.IsNullOrWhiteSpace(UsuarioId))
+            return Unauthorized(new { Mensagem = "Usuario não autenticado" });
+        
+        var resultado = await _carteiraUseCase.LancarTransacao(dto, UsuarioId);
     }
 
 }

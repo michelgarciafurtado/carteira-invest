@@ -68,6 +68,24 @@ public class Investidor:BaseEntity
         _acoesMonitoradas.Remove(acaoMonitorada);
     }
 
+    public AcaoCarteira LancarTransacao(string symbol, Guid corrretoraId, TipoOperacaoEnum tipoOperacao, DateTime dataOperacao, decimal precoUnitario, int qtd)
+    {
+        var carteira = ObterAcaoCarteira(symbol, corrretoraId);
+
+        if (carteira == null)
+        {
+            carteira = new AcaoCarteira(symbol, Id, corrretoraId);
+            carteira.AdicionarTransacao(tipoOperacao, dataOperacao, precoUnitario, qtd);
+            AdicionarAcaoCarteira(carteira);
+            return carteira;
+        }
+        else
+        {
+            carteira.AdicionarTransacao(tipoOperacao, dataOperacao, precoUnitario, qtd);
+            return carteira;
+        }
+    }
+
     public void AdicionarAcaoCarteira(AcaoCarteira acaoCarteira)
     {
        
@@ -91,4 +109,6 @@ public class Investidor:BaseEntity
                 StringComparison.OrdinalIgnoreCase)
             && a.CorretoraId == corretoraId);
     }
+
+   
 }
