@@ -1,4 +1,5 @@
-﻿using System;
+﻿using CarteiraInvest.Domain.ValueObject;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -22,4 +23,25 @@ public class Acao
 
     public string Symbol { get; private set; }
     public string LongName { get; private set; }
+    public Money? PrecoUltimaCotacao { get; private set; }
+    public DateTimeOffset? DataUltimaCotacao { get; private set; }
+
+    public void AtualizarCotacao(DateTimeOffset dataCotacao, decimal precoUltimaCotacao)
+    {
+
+        if(dataCotacao == default)
+            throw new ArgumentException("Data da cotação invalida.", nameof(dataCotacao));
+
+        if (precoUltimaCotacao <= 0)
+            throw new ArgumentException("Preço da cotação deve ser maior que zero.", nameof(precoUltimaCotacao));
+        
+        var dataUtc = dataCotacao.ToUniversalTime();
+
+        if (DataUltimaCotacao.HasValue && dataUtc <= DataUltimaCotacao.Value)
+        {
+            return;
+        }
+        DataUltimaCotacao = dataUtc;
+        PrecoUltimaCotacao = Money.Criar(precoUltimaCotacao);
+    }
 }

@@ -8,7 +8,7 @@ using System.Text;
 
 namespace CarteiraInvest.Infra.Configuracoes;
 
-public class AcaoCarteiraConfiguration : IEntityTypeConfiguration<AcaoCarteira>
+public class AcaoCarteiraConfiguracoes : IEntityTypeConfiguration<AcaoCarteira>
 {
     public void Configure(EntityTypeBuilder<AcaoCarteira> builder)
     {
